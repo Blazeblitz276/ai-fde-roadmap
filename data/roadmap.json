@@ -5135,8 +5135,8 @@
    "url": "experiences/forecastforge-hackathon.html",
    "status": "in progress",
    "started": "19 Nov 2026",
-   "summary": "Hackathon decision journal (updated 28 Nov 2026): defining demand, a three-month scoring horizon, the pivot to public Kia sales data, leak-free evaluation design, a versioned vehicle attribute table, a public data source registry, a role-aware dashboard design with a packaged agent workflow, validating collected data against sales history before EDA, a seasonal forecast rebuild, a launch simulator design, one-shot confirmation, merging parallel agent tracks, an ask-don't-assume questionnaire backed by a reproduced evidence pack, a multi-step strategy check, fact-checking another AI's plan and answers, routing agent work by data boundary, and a dated rule change before opening a new test set.",
-   "updated": "28 Nov 2026",
+   "summary": "Hackathon decision journal (updated 29 Nov 2026): defining demand, a three-month scoring horizon, the pivot to public Kia sales data, leak-free evaluation design, a versioned vehicle attribute table, a public data source registry, a role-aware dashboard design with a packaged agent workflow, validating collected data against sales history before EDA, a seasonal forecast rebuild, a launch simulator design, one-shot confirmation, merging parallel agent tracks, an ask-don't-assume questionnaire backed by a reproduced evidence pack, a multi-step strategy check, fact-checking another AI's plan and answers, routing agent work by data boundary, a dated rule change before opening a new test set, an independent audit before trusting agent work, and following a pre-registered rule when one new test disagrees with the backtests.",
+   "updated": "29 Nov 2026",
    "topics": [
     "customer-discovery-pilot",
     "demos-design-docs",
