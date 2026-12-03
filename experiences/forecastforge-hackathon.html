@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ForecastForge AI: AI-based demand forecasting for car sales (hackathon, Nov–Dec 2026) · AI FDE Roadmap</title>
-<meta name="description" content="A hackathon decision journal: defining demand, a three-month scoring horizon, the pivot to public Kia sales data, leak-free evaluation design, a versioned vehicle attribute table, a public data source registry, and a designed, role-aware forecast dashboard with a packaged agent workflow, a seasonal forecast rebuild, a launch simulator design, one-shot confirmation and parallel agent tracks, with the FDE skill each decision taught."><meta property="og:title" content="ForecastForge AI: AI-based demand forecasting for car sales (hackathon, Nov–Dec 2026)"><meta property="og:description" content="A hackathon decision journal: defining demand, a three-month scoring horizon, the pivot to public Kia sales data, leak-free evaluation design, a versioned vehicle attribute table, a public data source registry, and a designed, role-aware forecast dashboard with a packaged agent workflow, a seasonal forecast rebuild, a launch simulator design, one-shot confirmation and parallel agent tracks, with the FDE skill each decision taught."><meta property="og:type" content="article">
+<title>ForecastForge AI: planner-grade auto sales forecasting (hackathon, Nov–Dec 2026) · AI FDE Roadmap</title>
+<meta name="description" content="ForecastForge AI for an automotive OEM proof of concept: dated typed forecasts, a nine-screen React planner dashboard, a LangGraph Ask assistant that cites or refuses, 1870 automated tests on dev, and an Orca multi-agent build log. Public decision journal with rubric scorecard."><meta property="og:title" content="ForecastForge AI: planner-grade auto sales forecasting (hackathon, Nov–Dec 2026)"><meta property="og:description" content="ForecastForge AI: dated typed forecasts, grounded Ask, multi-agent build, and an honest rubric scorecard for a US auto sales planning PoC."><meta property="og:type" content="article">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="../assets/style.css">
 </head><body>
@@ -10,12 +10,162 @@
 <main id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Hub</a> › <a href="index.html">Experiences</a> › <span>ForecastForge AI</span></nav>
 <article class="topic" style="--h:25">
-<p class="eyebrow">Experience · Hackathon · Nov–Dec 2026</p>
-<h1>ForecastForge AI: AI-based demand forecasting for car sales</h1>
-<div class="callout tone-warning"><strong class="lead">Status: in progress, updated daily.</strong><div>Last updated 2 Dec 2026. Proof of concept due 3 Dec 2026. New decisions and lessons are appended to the <a href="#timeline">timeline</a> and written up below as they are made.</div></div>
-<div class="callout lead-box"><strong class="lead">The brief</strong><div>Hackathon topic: &ldquo;AI-based demand forecasting for car sales&rdquo;. The product is an agentic pipeline: a research agent finds public sources for data gaps; the system fetches and archives them with the URL, fetch date and content hash; extracts values with their source location; validates and publishes versioned data; forecasts against honest baselines and flags large errors; and sends changes to a human review screen. A conversational agent answers questions over forecasts and evidence, and a core feature forecasts a newly launched model from comparable analog models.</div></div>
-<details class="toc" open><summary>On this page</summary><nav><a href="#timeline">Timeline</a><a href="#framing">Project framing</a><a href="#q1-demand">Q1: Demand</a><a href="#q2-horizon">Q2: Horizon</a><a href="#q3-q5-mazda">Q3–Q5: Mazda ingestion tests</a><a href="#q6-cadence">Q6: Poll cadence</a><a href="#q7-metrics">Q7: Headline series and metrics</a><a href="#kia-pivot">Data pivot to Kia (Q8)</a><a href="#q9-launch">Q9: Launch replays</a><a href="#q10-run-state">Q10: Run state</a><a href="#q11-learning">Q11: Learning from reviews</a><a href="#q12-chat">Q12: Chat agent scope</a><a href="#q13-alerts">Q13: Proactive alerts</a><a href="#q14-backtest">Q14: Blind backtest protocol</a><a href="#q15-win">Q15: Win criteria</a><a href="#q16-restatements">Q16: Restatements</a><a href="#q17-repair">Q17: Extraction failures</a><a href="#q18-compute">Q18: Compute and cost</a><a href="#q19-q20-demo">Q19–Q20: Demo and freeze</a><a href="#kia-ingestion">Kia ingestion, fixtures, tests</a><a href="#gate1-validity">Gate 1: Evaluation validity</a><a href="#kia-terms">Source terms and licensing</a><a href="#t4a-eval">Evaluation design and hierarchy</a><a href="#planning-gap">Planning gap</a><a href="#data-collection">Data collection</a><a href="#fixtures-sealed">Fixtures sealed, gate passed</a><a href="#feature-lessons">Feature lessons</a><a href="#consolidated-brief">One consolidated agent brief</a><a href="#gate2">Gate 2: Point-in-time rules</a><a href="#attribute-table">Versioned vehicle attribute table</a><a href="#source-registry">Public data source registry</a><a href="#dashboard-plan">Dashboard scope and design</a><a href="#dashboard-redesign">Dashboard redesign</a><a href="#dashboard-stack">Dashboard stack</a><a href="#mockup-review">Mockup review</a><a href="#delivery-priorities">Priorities before freeze</a><a href="#agent-workflow-testing">Agent workflow and testing</a><a href="#local-setup">Local setup</a><a href="#design-iteration">Page-by-page design</a><a href="#hidden-months-chart">Charting hidden months</a><a href="#dark-theme">Dark theme tokens</a><a href="#roles-nav">Roles and navigation</a><a href="#data-consolidation">Data consolidation</a><a href="#spec-collection">Older spec data</a><a href="#gap-validation">Validating the gap list</a><a href="#content-validation">Content checks</a><a href="#eda-first">EDA first</a><a href="#eda-notebook">EDA you can rerun</a><a href="#scope-lifecycle">Forecast scope</a><a href="#parallel-build">Building the dashboard and assistant while the forecast matures</a><a href="#cloud-agent-data">The cloud agent can&rsquo</a><a href="#running-vs-working">&ldquo</a><a href="#launch-simulator">Spec changes as signal</a><a href="#holdout-peek">Looking at the holdout as a person</a><a href="#research-reports">Fact-checking two AI research reports</a><a href="#dated-evidence">Dated evidence for retrieval</a><a href="#team-split">Splitting work across teammates</a><a href="#parallel-tracks-merge">A prompt can&rsquo</a><a href="#repro-pack">A reproducibility pack for the team</a><a href="#assumptions-to-questions">Checking research against the build</a><a href="#third-report-triage">Third research report</a><a href="#ask-dont-assume">Ask, don&rsquo;t assume</a><a href="#code-reframes-plan">Code reframed the plan</a><a href="#decisions-vs-data">Decisions vs data</a><a href="#evidence-pack">Evidence pack</a><a href="#setup-walkthrough">Forecast walkthrough</a><a href="#multistep-strategy">Multi-step strategy</a><a href="#copilot-plan-review">Reviewing another AI&rsquo;s plan</a><a href="#raw-provenance">Raw sources with provenance</a><a href="#local-vs-cloud-agents">Local vs cloud agents</a><a href="#one-shot-questionnaire">One shot in markdown</a><a href="#answers-fact-check">Fact-checking proposed answers</a><a href="#locked-decisions-prompts">Locked decisions, prompt pack</a><a href="#unsaved-research">Unsaved research</a><a href="#branch-consolidation">Branch consolidation</a><a href="#unsealing-scope">Changing an evaluation rule</a><a href="#committed-hash-challengers">Committed hash, three challengers</a><a href="#cap-before-scope">Fix the demo bug first</a><a href="#copy-vs-formula">UI copy vs the formula</a><a href="#honest-headline">Honest accuracy headline</a><a href="#words-match-evidence">Words match the evidence</a><a href="#independent-audit">Independent audit</a><a href="#freeze-judgement">Explain, don&rsquo;t change, near a freeze</a><a href="#readonly-serving">Read-only index for serving</a><a href="#challengers-disagree">Backtests vs one new test</a><a href="#eval-set-review">Eval set vs its index</a><a href="#believable-features">Measured fixes, held scope</a><a href="#container-demo-merge-order">Container demo path, merge order</a><a href="#postman-import">Validate before fixing</a><a href="#handoff-docs">Handoff docs</a><a href="#rag-rebuild">Rebuilding the assistant</a><a href="#free-data-platform">Free shared data platform</a><a href="#gated-cloud-setup">Cloud setup behind gates</a><a href="#headline-method">Choosing one headline method for the agentic assistant</a><a href="#recompute-gate">A recompute gate for every number shown</a><a href="#source-terms-dec1">Reading data terms: an ML-use clause and public-domain originals</a><a href="#hostile-test-brief">A hostile test before an agent feature goes on stage</a><a href="#dev-branch-db">A database dev branch</a><a href="#free-model-chain">A free model fallback chain with pinned models</a><a href="#release-dates">Dates read from the document</a><a href="#save-before-limit">Saving agent work before a limit</a><a href="#typed-facts">Most wrong answers came from loose text</a><a href="#own-yes-merges">An agent&rsquo;s message is not the owner&rsquo;s approval</a><a href="#failing-test-first">Failing test first</a><a href="#price-first">Price first</a><a href="#context-not-leak">Model inputs vs explanatory context</a><a href="#actuals-everywhere">Show the forecast against real unseen months everywhere</a><a href="#words-bypass-scope">When words bypass a selector</a><a href="#parallel-orchestrator">A second orchestrator in parallel</a><a href="#showcase-questions">Good-to-show questions, not just safe ones</a><a href="#retrain-control-arm">Retraining: newer sales helped, retraining was mixed</a><a href="#reviewer-bar">What was the reviewer actually denying?</a><a href="#green-tests-awful-eval">Green synthetic tests, awful live eval</a><a href="#dating-rule">Dating the data with a rule instead of scraping</a><a href="#mirror-source">Store what the source prints; mark what is unverified</a><a href="#results-as-records">Forecasts and fits as typed records; a retrain loop, not "active learning"</a><a href="#approved-caches">News and feedback caches that wait for admin approval</a><a href="#jade-motion">Design direction: one accent, switchable themes, meaningful motion</a><a href="#one-installer">Least privilege survives a deadline: one installer, one connection snag</a><a href="#mock-vs-live">Mock mode hid the real data problem</a><a href="#agent-roles-limits">Roles, idle time and a usage ceiling for the agent team</a><a href="#integration-first">Integration first; a subset approval is not a full green</a><a href="#roadmap-links">Roadmap topics this touches</a><a href="#sources">Public sources</a></nav></details>
-<section id="timeline" class="k-main"><h2>Timeline</h2>
+<p class="eyebrow">Experience · Hackathon · Nov–Dec 2026 · automotive OEM PoC</p>
+<h1 id="hero">ForecastForge AI: monthly model-level sales planning with grounded answers</h1>
+<div class="callout tone-warning"><strong class="lead">Status: integration on dev, demo-hardening in progress (3 Dec 2026).</strong><div>Shipped on <code>dev</code> at commit <code>1278f13</code>: nine planner screens, typed Postgres readers, Ask v2 with claim checking, and a full pytest gate (1870 passed, reported 3 Dec 2026). Hosted database quota is exhausted until 2027; local Postgres is the reproducible demo path. Detailed decisions stay in the <a href="#timeline">timeline</a> below.</div></div>
+<section id="hero-story" class="k-main hero" aria-labelledby="hero-story-h">
+<h2 id="hero-story-h">Why it exists</h2>
+<p class="lede"><strong>Problem:</strong> US auto planners need trustworthy monthly forecasts at model level&mdash;with ranges, holdout honesty, and an assistant that answers in plain language without inventing figures.</p>
+<p class="lede"><strong>Solution:</strong> ForecastForge pairs a hierarchical forecasting stack (public OEM press data, honest baselines, a published July-origin run) with a LangGraph Ask assistant that retrieves <em>dated, typed</em> facts, checks every sentence, and refuses politely when evidence is missing.</p>
+<div class="stats" role="group" aria-label="Verified proof points">
+<div><b>1870</b><span>automated tests passing on <code>dev</code> (reported 3 Dec 2026)</span></div>
+<div><b>54/54</b><span>desktop accessibility checks PASS (OpenCode retest, 3 Dec 2026)</span></div>
+<div><b>40/78</b><span>Ask eval questions fully correct or correctly refused (automatic harness; human review still needed on partial rows)</span></div>
+</div>
+<p class="muted">Figures are traceable in the project&rsquo;s internal inventory; this page shows only aggregates and caveats, not raw unit tables.</p>
+</section>
+<section id="how-it-works" class="k-main"><h2>How it works</h2>
+<p>Public sources are ingested into dated Pydantic facts. Security-definer SQL readers project only what each screen may see. FastAPI serves typed responses; React + Vite renders nine navigation destinations. Ask runs a retrieve&rarr;tool&rarr;compose&rarr;check loop with citations on every sentence.</p>
+<div class="mapwrap"><pre class="mermaid" data-keep="1">flowchart TB
+  subgraph pub [Public sources]
+    SRC[Press releases and spec sheets]
+  end
+  subgraph data [Typed store]
+    VAL[Pydantic validation]
+    PG[(Postgres reader functions)]
+  end
+  subgraph product [Planner product]
+    API[FastAPI product routes]
+    UI[React dashboard: 9 screens]
+    FCST[Hierarchical forecast engine]
+  end
+  subgraph assist [Ask assistant]
+    RET[Rank eligible chunks and facts]
+    TOOL[Read-only tools]
+    CHK[Lexical claim checker]
+  end
+  SRC --> VAL --> PG
+  FCST --> PG
+  PG --> API --> UI
+  PG --> RET --> TOOL --> CHK --> UI</pre></div>
+<p class="muted">Hierarchy: brand total &rarr; body-style rollups &rarr; eleven model leaves. The sealed July-origin holdout compares the published blend against newly reported months; it is evaluation-only, not a model-selection claim.</p>
+</section>
+<section id="feature-gallery" class="k-main"><h2>Feature gallery</h2>
+<p>Each card matches a routed screen or harness in the repository. States verified against <code>dev 1278f13</code> on 3 Dec 2026.</p>
+<div class="tgrid">
+<div class="tcard" style="--h:150"><span class="tmeta">Shipped on dev</span><strong><a href="#feature-gallery">Overview</a></strong><span>Actuals-only landing; models list and key figures from reader projections.</span></div>
+<div class="tcard" style="--h:150"><span class="tmeta">Shipped on dev</span><strong>Forecast</strong><span>Time machine, July brief, replay timeline, holdout panel decoupled from optional 503 routes.</span></div>
+<div class="tcard" style="--h:150"><span class="tmeta">Shipped on dev</span><strong>Month in Focus</strong><span>Four API routes, rolling chart, dig-deeper cards; verified on local Postgres; hosted load held.</span></div>
+<div class="tcard" style="--h:150"><span class="tmeta">Shipped on dev</span><strong>Segments</strong><span>Segment totals and accuracy; per-segment forecasts <em>planned</em>.</span></div>
+<div class="tcard" style="--h:150"><span class="tmeta">Shipped on dev</span><strong>Models</strong><span>Model detail; driver waterfall and EV challenger <em>planned</em>.</span></div>
+<div class="tcard" style="--h:150"><span class="tmeta">Shipped on dev</span><strong>Launch Trajectory</strong><span>Analog launch simulator with three historical replays.</span></div>
+<div class="tcard" style="--h:150"><span class="tmeta">Shipped on dev</span><strong>What-if</strong><span>Supply, price and macro levers with labelled assumptions.</span></div>
+<div class="tcard" style="--h:150"><span class="tmeta">Shipped on dev</span><strong>Admin accuracy</strong><span>Headline accuracy and blind analyst run review; deeper error budget panels <em>planned</em>.</span></div>
+<div class="tcard" style="--h:200"><span class="tmeta">Shipped; eval in progress</span><strong>Ask RAG</strong><span>LangGraph agent + Quick ask; tool-agent path behind a flag (default off). 78-question harness with typed refusals.</span></div>
+<div class="tcard" style="--h:200"><span class="tmeta">Built</span><strong>Eval harness</strong><span><code>ask_eval.py</code> / <code>ask.py</code> CLIs; 40+47+16+16 JSON sets plus 78-question suite.</span></div>
+<div class="tcard" style="--h:220"><span class="tmeta">Partial</span><strong>Holdout &amp; rolling window</strong><span>July comparison shipped; <code>HoldoutWindow</code> module built; rolling evaluation job <em>planned</em>.</span></div>
+<div class="tcard" style="--h:200"><span class="tmeta">Shipped on dev</span><strong>Typed Neon reader</strong><span>Security-definer projections for product, Ask and Month in Focus; disk caches invalidated after writes.</span></div>
+</div>
+</section>
+<section id="ai-build-log" class="k-main"><h2>Built by AI agents</h2>
+<p>ForecastForge was built through <strong>Orca</strong> multi-agent orchestration on a single laptop: specialized terminals, file-based handoffs, and explicit owner approval before any push, merge, Neon write or deletion.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Agent</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td>Codex Major (GPT)</td><td>Orchestrator; dispatches implementation workers</td></tr>
+<tr><td>Opus</td><td>Ask v2 architecture, typed facts, eval rounds</td></tr>
+<tr><td>Sonnet</td><td>Code sanitation, desktop checks, 503 sweep, worktree cleanup</td></tr>
+<tr><td>Terra</td><td>SQL readers, Neon cutover, desktop holdout UI fix</td></tr>
+<tr><td>Luna</td><td>Month in Focus routes and verification</td></tr>
+<tr><td>OpenCode</td><td>Desktop retest automation (54/54 PASS)</td></tr>
+<tr><td>Grok</td><td>Prior coordinator; status and handoff files</td></tr>
+<tr><td>Cursor</td><td>Roadmap experiences page and cross-repo publication sync</td></tr>
+</tbody></table></div>
+<p>Workflow pattern: brief in outbox &rarr; scoped worker branch &rarr; pytest + typecheck + build &rarr; human yes &rarr; merge. Synthetic tests are guards only; live-database evals and desktop checks are the honest bar.</p>
+</section>
+<section id="learnings-resets" class="k-main"><h2>Learnings, research and resets</h2>
+<p class="muted">A full dated journal follows in <a href="#timeline">Timeline</a>. Milestones that changed architecture:</p>
+<ol class="steps">
+<li><strong>19&ndash;20 Nov 2026 · Research and scoring protocol.</strong> Twenty locked decisions (demand definition, three-month horizon, blind backtests) before build. Mazda phase fixtures, then pivot to public OEM monthly sales. <a href="#framing">Framing →</a></li>
+<li><strong>28 Nov 2026 · ADR wave.</strong> Twenty-six architecture decision records: incumbent blend, evaluation protocol, private evidence boundary, product IA, RAG vector strategy. Several earlier ADRs explicitly superseded. <a href="#branch-consolidation">Consolidation →</a></li>
+<li><strong>1 Dec 2026 · Typed facts reset.</strong> Most assistant failures traced to loose text; price and sales became Pydantic rows with publish dates and eligibility gates. <a href="#typed-facts">Typed facts →</a></li>
+<li><strong>2 Dec 2026 · Integration-first merge.</strong> Seventy-branch integration; desktop check caught holdout hidden behind unrelated 503s; Neon-only readers; green synthetic tests vs harsh live eval. <a href="#integration-first">Integration first →</a></li>
+<li><strong>3 Dec 2026 · Local Postgres unified dev.</strong> PR merged; 503 sweep so every route the UI calls returns data on the local database; sealed scorecard rows loaded as dated facts; worktrees folded to <code>integration/{trunk,ask,neon}</code>. Hosted quota stop forces local demo until reset.</li>
+<li><strong>In progress · Ask and retrain.</strong> Aug&ndash;Nov months treated as ordinary dated facts (not a leak); rolling holdout design under review; forecast tools in RAG and Month in Focus add-ons queued after integration.</li>
+</ol>
+</section>
+<section id="product-surface" class="k-main"><h2>What is in the code</h2>
+<dl class="props">
+<div><dt>Stack</dt><dd>Python 3.11+, FastAPI, Pydantic v2, LangGraph agent loop, React 18 + Vite + TanStack Query, Postgres with pgvector readers.</dd></div>
+<div><dt>Tests</dt><dd>1870 pytest cases passing on <code>dev</code> (reported); 1830 collected in a fresh collect-only pass with nine sklearn-dependent modules skipped in that environment; desktop suite 54/54 PASS.</dd></div>
+<div><dt>Backend surface</dt><dd>Product routes (<code>/api/overview</code>, forecast, segments, launches, scenarios, admin), Month in Focus quartet, Ask SSE chat (<code>/api/agent/chat</code>), analyst blind exercise, events and health endpoints&mdash;all typed; missing private rows return explicit unavailable envelopes, not silent CSV fallback.</dd></div>
+<div><dt>Frontend surface</dt><dd>Nine nav items in <code>web/src/main.tsx</code>: Overview, Forecast, Month in Focus, Segments, Models, Launch Trajectory, What-if, Ask, Admin (with run review + accuracy tabs).</dd></div>
+<div><dt>Ask depth</dt><dd>Forty modules under <code>rag/ask2/</code>; hybrid retrieval (cosine + BM25 + RRF); eight-class claim gate; ten read-only tools; 5 calls / 25&nbsp;s budget per agent turn.</dd></div>
+<div><dt>Eval assets</dt><dd>238 labelled questions across JSON sets plus a 78-question integration harness; results git-ignored and copied to internal reports only.</dd></div>
+<div><dt>Accuracy transparency</dt><dd>One-origin July holdout cumulative WAPE about 8.05% on the published blend vs about 6.22% for a seasonal naive on the same test view&mdash;reported with coverage n=30 and non-significant model-selection disclaimer. Mature multi-origin backtest WAPE figures are higher and must not be mixed without their definitions.</dd></div>
+</dl>
+</section>
+<section id="measures" class="k-main"><h2>Responsible AI and security</h2>
+<div class="proscons">
+<div class="pros"><h4>Security measures</h4><ul>
+<li>Role-separated database login: app reader executes definer functions only, no table writes.</li>
+<li>Private evaluation artifacts and raw rows stay outside git; API returns 503 when rows are not installed.</li>
+<li>Ask tools are read-only; exports and private files refused by design.</li>
+<li>SSE responses are <code>no-store</code>; httpOnly SameSite-strict session cookie.</li>
+<li>Live news context is stripped, instruction-filtered, and never feeds training or forecasts.</li>
+<li>Owner approval gates on push, merge, Neon write, deletion, and new branches.</li>
+</ul></div>
+<div class="cons"><h4>Honest limits</h4><ul>
+<li>Claim checker is lexical&mdash;reversed comparisons or dropped negations can slip through.</li>
+<li>Illustrative forecast ranges are not calibrated probability bands.</li>
+<li>Hosted demo blocked by database free-tier quota until 2027-01-01.</li>
+<li>Ownership review still open on seven definer routines (reported 3 Dec 2026).</li>
+<li>No formal penetration test; process-local rate limiter only.</li>
+</ul></div>
+</div>
+<p>Responsible AI bar: every sentence needs a citation to this turn&rsquo;s evidence; causal wording refused; undated or conflicted facts abstained; chronological months after the as-of date explained, not hidden as &ldquo;withheld&rdquo;.</p>
+</section>
+<section id="design-workflow" class="k-main"><h2>Design workflow</h2>
+<ul>
+<li><strong>Product docs:</strong> PRD/SRS threads, 26 ADRs, <code>docs/product/FEATURES.md</code> with evidence badges, hostile-test briefs.</li>
+<li><strong>UI pipeline:</strong> Stitch and AI Studio prototypes archived under <code>design/final/</code>; semantic tokens in <code>design/final/tokens.css</code> implemented in <code>web/src/tokens.css</code> and <code>components/ds.tsx</code>; dark-default, one accent, role switcher.</li>
+<li><strong>Verification:</strong> Page-by-page browser evidence, mock smoke states, desktop retest script, 503 sweep on local database.</li>
+<li><strong>Agent orchestration:</strong> Issue tracker + triage labels in repo; source-research skill for ingestion; planning docs treated as contracts between humans and agents.</li>
+</ul>
+</section>
+<section id="reuse-components" class="k-main"><h2>Reusable components</h2>
+<div class="tgrid">
+<div class="tcard" style="--h:280"><strong>Pydantic fact layer</strong><span>Frozen document/chunk/claim models with <code>Measure</code> enums and publish-date eligibility&mdash;portable to any grounded assistant.</span></div>
+<div class="tcard" style="--h:280"><strong>Neon-style typed reader</strong><span>Security-definer SQL projections with pinned <code>search_path</code>, build/as-of caches, and explicit unavailable types for missing rows.</span></div>
+<div class="tcard" style="--h:280"><strong>Ask eval harness</strong><span>Category-tagged JSON sets, CLI runners, automatic verdicts with human review flags on partial or misleading rows.</span></div>
+<div class="tcard" style="--h:280"><strong>Planning docs pipeline</strong><span>ADR + agent handoff pattern: decisions, options, recommended default, and evidence before code.</span></div>
+</div>
+</section>
+<section id="whats-next" class="k-main"><h2>What&rsquo;s next</h2>
+<ul>
+<li><strong>Active retraining loop</strong> with rolling holdout (default latest three complete months) and immutable run records&mdash;design reviewed, job wiring <em>in progress</em>.</li>
+<li><strong>Forecast tools in RAG</strong> (published_forecast, accuracy_scorecard, time_machine) behind the tool-agent flag.</li>
+<li><strong>Month in Focus add-ons</strong> after Neon/local parity and owner-approved loads.</li>
+<li><strong>Browser-pass fix batch</strong> on integration trunk (19 files uncommitted at inventory time).</li>
+<li><strong>Ask quality round</strong> on local Postgres (102-question run started 3 Dec 2026).</li>
+</ul>
+</section>
+<section id="rubric-scorecard" class="k-main"><h2>How this answers the judging rubric</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Criterion</th><th>Weight</th><th>Evidence on this page</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><a href="#feature-gallery">Working solution</a></td><td>25</td><td>Nine routed screens; 1870 tests; 503 sweep on local DB; desktop 54/54; APIs typed end-to-end.</td><td class="tone-success">Strong; hosted path blocked by quota</td></tr>
+<tr><td><a href="#how-it-works">AI-native depth</a></td><td>20</td><td>LangGraph Ask, hybrid retrieval, claim checker, tool budgets, 78-question eval harness.</td><td class="tone-warning">40/78 auto-pass; tool agent default-off</td></tr>
+<tr><td><a href="#hero-story">Business value</a></td><td>20</td><td>Planner workflows: forecast+holdout, launch analogs, what-if, cited Ask for sales/spec/accuracy questions.</td><td class="tone-warning">Segment forecast &amp; driver waterfall planned</td></tr>
+<tr><td><a href="#reuse-components">Reuse</a></td><td>15</td><td>Fact layer, reader pattern, eval CLI, ADR/handoff corpus, source-research skill.</td><td class="tone-success">Docker packaging still planned</td></tr>
+<tr><td><a href="#measures">Security &amp; responsible AI</a></td><td>10</td><td>Role separation, refusals, no exports, citation gate, approval workflow.</td><td class="tone-warning">Definer ownership review open</td></tr>
+<tr><td><a href="#design-workflow">Demo</a></td><td>10</td><td>Demo scripts, talk track, design references, local DB restore path, mock mode.</td><td class="tone-warning">Live hosted demo paused; local path primary</td></tr>
+</tbody></table></div>
+</section>
+<details class="toc" open><summary>On this page</summary><nav>
+<a href="#hero-story">Overview</a><a href="#how-it-works">How it works</a><a href="#feature-gallery">Features</a><a href="#ai-build-log">AI build log</a><a href="#learnings-resets">Learnings &amp; resets</a><a href="#product-surface">Code surface</a><a href="#measures">Security &amp; responsible AI</a><a href="#design-workflow">Design workflow</a><a href="#reuse-components">Reuse</a><a href="#whats-next">What&rsquo;s next</a><a href="#rubric-scorecard">Rubric scorecard</a><a href="#timeline">Decision timeline</a><a href="#framing">Journal start (Q1)</a><a href="#roadmap-links">Roadmap links</a><a href="#sources">Public sources</a>
+</nav></details>
+<div class="callout lead-box"><strong class="lead">Hackathon brief (unchanged)</strong><div>An agentic pipeline: discover public sources, archive with hash and date, extract and validate, forecast against honest baselines, human review for publish. Core stretch: forecast a new launch from analog models. Conversational Ask over dated evidence.</div></div><section id="timeline" class="k-main"><h2>Timeline</h2>
 <p class="muted">Newest entries are added at the end of the list.</p>
 <ol class="steps" id="timeline-list">
 <li><strong>19 Nov 2026 · Framing.</strong> Scope, grounding rule and a 20-question decision list. <a href="#framing">Read →</a></li>
@@ -1267,5 +1417,17 @@
 </article>
 </main>
 <footer><p>AI FDE / Architect roadmap · 40 topics from 10 concept drops (15–18 Nov 2026) · concepts, not syntax · <a href="../path.html">Suggested order</a> · <a href="../experiences/index.html">Experiences</a> · <a href="../glossary/index.html">Glossary</a> · <a href="../data/roadmap.json">Roadmap data (JSON)</a></p></footer>
+
+<script type="module">
+const dark = document.documentElement.dataset.theme==='dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+const narrow = matchMedia('(max-width:720px)').matches;
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+document.querySelectorAll('pre.mermaid').forEach(p=>{ if(narrow && !p.dataset.keep) p.textContent = p.textContent.replace(/^flowchart LR/,'flowchart TD'); });
+const cfg = (u)=>({startOnLoad:false, securityLevel:'loose', theme: dark?'dark':'default', flowchart:{useMaxWidth:u, htmlLabels:true, wrappingWidth:190, curve:'basis'}, themeVariables:{fontSize:'14px'}});
+mermaid.initialize(cfg(true));
+await mermaid.run({querySelector:'pre.mermaid:not([data-keep])'});
+mermaid.initialize(cfg(false));
+await mermaid.run({querySelector:'pre.mermaid[data-keep]'});
+</script>
 <script src="../assets/site.js"></script>
 </body></html>
